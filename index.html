@@ -2,11 +2,11 @@
 <html>
 <head>
     <meta charset="utf-8">
-    <title>Henry Stickmin Player</title>
+    <title>Local SWF Player</title>
     <style>
         body { margin: 0; background: #111; color: #fff; font-family: sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; }
         .controls { margin-bottom: 12px; display: flex; gap: 10px; align-items: center; }
-        input[type="file"] { background: #222; padding: 8px; border-radius: 4px; color: #fff; border: 1px solid #444; cursor: pointer; }
+        input[type="file"] { background: #222; padding: 8px; border-radius: 4px; color: #fff; cursor: pointer; }
         #container { width: 800px; height: 600px; background: #000; }
     </style>
 </head>
@@ -29,7 +29,8 @@
         document.getElementById("swfInput").addEventListener("change", function(e) {
             const file = e.target.files[0];
             if (file) {
-                player.load(URL.createObjectURL(file));
+                const fileUrl = URL.createObjectURL(file);
+                player.load(fileUrl);
             }
         });
     </script>
