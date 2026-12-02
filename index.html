@@ -2,23 +2,31 @@
 <html>
 <head>
     <meta charset="utf-8">
-    <title>Henry Stickmin Player</title>
+    <title>Henry Stickmin Collection</title>
     <style>
         body { margin: 0; background: #111; color: #fff; font-family: sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; }
-        .controls { margin-bottom: 12px; display: flex; gap: 10px; align-items: center; }
-        input[type="file"] { background: #222; padding: 8px; border-radius: 4px; color: #fff; border: 1px solid #444; cursor: pointer; }
+        .controls { margin-bottom: 12px; display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+        button { background: #2563eb; color: #fff; border: none; padding: 8px 14px; border-radius: 5px; font-size: 14px; cursor: pointer; font-weight: bold; }
+        button:hover { background: #1d4ed8; }
+        #status { margin-bottom: 8px; font-size: 13px; color: #aaa; }
         #container { width: 800px; height: 600px; background: #000; }
     </style>
 </head>
 <body>
     <div class="controls">
-        <label for="swfInput"><strong>Select a game (.swf):</strong></label>
-        <input type="file" id="swfInput" accept=".swf">
+        <button onclick="playGame('breakingthebank.swf', 'Breaking the Bank')">1. Breaking the Bank</button>
+        <button onclick="playGame('escapingtheprisongame.swf', 'Escaping the Prison')">2. Escaping the Prison</button>
+        <button onclick="playGame('flash_crossingthepit.swf', 'Crossing the Pit')">2.5. Crossing the Pit</button>
+        <button onclick="playGame('stealingthediamondgame.swf', 'Stealing the Diamond')">3. Stealing the Diamond</button>
+        <button onclick="playGame('infiltratingtheairshipgame.swf', 'Infiltrating the Airship')">4. Infiltrating the Airship</button>
+        <button onclick="playGame('fleeing_the_complex.swf', 'Fleeing the Complex')">5. Fleeing the Complex</button>
     </div>
+    <div id="status">Pick a game above to start playing!</div>
     <div id="container"></div>
 
     <script src="ruffle.js"></script>
     <script>
+        const baseUrl = "https://jsdelivr.net";
         window.RufflePlayer = window.RufflePlayer || {};
         const ruffle = window.RufflePlayer.newest();
         const player = ruffle.createPlayer();
@@ -26,12 +34,10 @@
         player.style.height = "100%";
         document.getElementById("container").appendChild(player);
 
-        document.getElementById("swfInput").addEventListener("change", function(e) {
-            const file = e.target.files[0];
-            if (file) {
-                player.load(URL.createObjectURL(file));
-            }
-        });
+        function playGame(file, title) {
+            document.getElementById("status").textContent = "Loading " + title + "... (larger games take a few seconds)";
+            player.load(baseUrl + file);
+        }
     </script>
 </body>
 </html>
